@@ -1,0 +1,9 @@
+{
+  "evento": "pedido_registrado",
+  "protocolo": "CF-2026-0001",
+  "criadoEm": "2026-11-23T10:30:00-03:00",
+  "modelo": "Modelo Fictício X1",
+  "defeito": "Tela quebrada",
+  "descricao": "Cliente relatou que a tela trincou após queda. Touch ainda responde.",
+  "cliente": "5511*****1234"
+}

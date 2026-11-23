@@ -1,0 +1,11 @@
+# Segredos
+.env
+
+# Dados locais do n8n e exportações temporárias
+data/
+*.local.json
+
+# Sistema e editor
+.DS_Store
+Thumbs.db
+.vscode/
