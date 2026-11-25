@@ -5,6 +5,9 @@
 data/
 *.local.json
 
+# Capturas de tela locais (podem mostrar contas e dados reais)
+prints/
+
 # Sistema e editor
 .DS_Store
 Thumbs.db

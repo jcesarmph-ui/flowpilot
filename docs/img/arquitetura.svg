@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="900" height="430" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="seta" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect width="900" height="430" fill="#ffffff"/>
+  <text x="450" y="36" text-anchor="middle" font-size="20" font-weight="bold" fill="#1a1a1a">Como o FlowPilot se encaixa no Conserta Fácil</text>
+
+  <!-- Cliente -->
+  <rect x="30" y="165" width="170" height="90" rx="12" fill="#f2f2f2" stroke="#999"/>
+  <text x="115" y="200" text-anchor="middle" font-size="16" font-weight="bold" fill="#1a1a1a">Cliente</text>
+  <text x="115" y="224" text-anchor="middle" font-size="13" fill="#444">conversa com o bot</text>
+
+  <!-- Conserta Facil -->
+  <rect x="265" y="130" width="230" height="160" rx="12" fill="#e8f0fe" stroke="#3366cc"/>
+  <text x="380" y="162" text-anchor="middle" font-size="16" font-weight="bold" fill="#1a1a1a">Conserta Fácil</text>
+  <text x="380" y="192" text-anchor="middle" font-size="13" fill="#333">conversa e extração por IA</text>
+  <text x="380" y="214" text-anchor="middle" font-size="13" fill="#333">reserva de horário</text>
+  <text x="380" y="236" text-anchor="middle" font-size="13" font-weight="bold" fill="#3366cc">envia eventos por webhook</text>
+  <text x="380" y="262" text-anchor="middle" font-size="12" fill="#666">(pedido_registrado, horario_reservado)</text>
+
+  <!-- setas cliente -> bot -> n8n -->
+  <line x1="200" y1="210" x2="262" y2="210" stroke="#444" stroke-width="2" marker-end="url(#seta)"/>
+  <line x1="495" y1="210" x2="588" y2="210" stroke="#444" stroke-width="2" marker-end="url(#seta)"/>
+  <text x="541" y="200" text-anchor="middle" font-size="12" fill="#444">POST</text>
+
+  <!-- n8n -->
+  <rect x="590" y="50" width="290" height="340" rx="12" fill="#fff4e8" stroke="#e07020"/>
+  <text x="735" y="80" text-anchor="middle" font-size="16" font-weight="bold" fill="#1a1a1a">n8n (automação)</text>
+
+  <rect x="610" y="100" width="250" height="44" rx="8" fill="#ffffff" stroke="#2e8b57" stroke-width="2"/>
+  <text x="735" y="127" text-anchor="middle" font-size="13" fill="#1a1a1a">Registrar pedido (Google Sheets)</text>
+
+  <rect x="610" y="160" width="250" height="44" rx="8" fill="#ffffff" stroke="#999"/>
+  <text x="735" y="187" text-anchor="middle" font-size="13" fill="#1a1a1a">Avisar equipe (Gmail)</text>
+
+  <rect x="610" y="220" width="250" height="44" rx="8" fill="#ffffff" stroke="#999"/>
+  <text x="735" y="247" text-anchor="middle" font-size="13" fill="#1a1a1a">Agendar (Google Agenda)</text>
+
+  <rect x="610" y="280" width="250" height="44" rx="8" fill="#ffffff" stroke="#999"/>
+  <text x="735" y="307" text-anchor="middle" font-size="13" fill="#1a1a1a">Lembretes (a cada hora)</text>
+
+  <rect x="610" y="340" width="250" height="36" rx="8" fill="#ffffff" stroke="#999"/>
+  <text x="735" y="363" text-anchor="middle" font-size="13" fill="#1a1a1a">Relatório (18h) e Erros</text>
+
+  <!-- legenda -->
+  <rect x="30" y="330" width="14" height="14" fill="#2e8b57"/>
+  <text x="52" y="342" font-size="12" fill="#333">pronto</text>
+  <rect x="110" y="330" width="14" height="14" fill="#ffffff" stroke="#999"/>
+  <text x="132" y="342" font-size="12" fill="#333">planejado</text>
+</svg>
