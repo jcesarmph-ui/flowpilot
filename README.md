@@ -115,7 +115,7 @@ Repare que o telefone do cliente já chega mascarado (`5511*****1234`). Dados pe
 | 3 | n8n rodando no Docker e webhook de teste recebendo pedidos | ✅ Concluída |
 | 4 | Planilha "FlowPilot - Pedidos" com os cabeçalhos | ✅ Concluída |
 | 5 | Conta Google conectada ao n8n (credencial do Google Sheets) | ✅ Concluída |
-| 6 | IA de prioridade: classificar a urgência do pedido | 🟡 Em andamento |
+| 6 | IA de prioridade: classificar a urgência do pedido | ✅ Concluída |
 | 7 | Gravar cada pedido como linha na planilha pelo fluxo | ⬜ Pendente |
 | 8 | Aviso por e-mail à equipe (Gmail) | ⬜ Pendente |
 | 9 | Agendamento no Google Agenda (`horario_reservado`) | ⬜ Pendente |
@@ -140,7 +140,7 @@ O nó **Webhook** é o gatilho. Ele cria uma URL e fica esperando o Conserta Fá
 
 Para testar sem depender do WhatsApp, o script [`scripts/testar-webhook.mjs`](scripts/testar-webhook.mjs) envia um pedido de exemplo para o webhook.
 
-### Passo 2: IA de prioridade (em andamento)
+### Passo 2: IA de prioridade (pronto)
 
 Um nó de IA lê o defeito e a descrição e responde uma palavra: `BAIXA`, `MÉDIA` ou `ALTA`. Ele usa um prompt que pede exatamente isso:
 
@@ -210,6 +210,7 @@ Projetos reais mudam. Estas são as decisões tomadas até aqui, com o motivo:
 
 - **IA: da OpenAI para o Google Gemini.** A conta OpenAI ficou sem créditos, e a API é paga por uso. O Google AI Studio oferece uma chave gratuita para os modelos Gemini, sem cartão de crédito. A troca só muda o nó de IA; o restante do fluxo continua igual.
 - **Limites do plano gratuito.** A cota gratuita tem limite de uso por minuto e por dia, e os modelos disponíveis mudam. Se o fluxo parar de responder com erro de cota, é preciso esperar ou trocar o modelo.
+- **Troca de modelo.** Durante o projeto, o Google retirou o `gemini-2.5-flash` para novas contas. O fluxo passou a usar o `gemini-3.8-flash`, escolhido na lista de modelos do n8n. O nó de IA também tenta de novo sozinho quando o Google responde `503` (demanda alta), uma configuração chamada **Retry On Fail**, na aba Settings do nó.
 - **Privacidade no plano gratuito.** No plano gratuito, o Google pode usar os textos enviados para melhorar os produtos. Os dados deste projeto hoje são **fictícios**. Antes de usar com dados de clientes reais, é preciso revisar isso e usar um plano pago com os termos adequados.
 
 ---
@@ -225,14 +226,13 @@ Projetos reais mudam. Estas são as decisões tomadas até aqui, com o motivo:
 
 ## 8. Próximos passos
 
-1. Terminar a IA de prioridade (Etapa 6).
-2. Criar a coluna de prioridade e gravar cada pedido na planilha (Etapa 7).
-3. Enviar o aviso por Gmail (Etapa 8).
-4. Agendamento no Google Agenda a partir do `horario_reservado` (Etapa 9).
-5. Lembretes de hora em hora e relatório às 18h (Etapa 10).
-6. Fluxo de erros, que avisa quando algo falha (Etapa 11).
-7. Integrar o envio de eventos no Conserta Fácil (Etapa 12).
-8. Publicar os fluxos exportados, sem segredos, e capturas de tela sanitizadas.
+1. Criar a coluna de prioridade e gravar cada pedido na planilha (Etapa 7).
+2. Enviar o aviso por Gmail (Etapa 8).
+3. Agendamento no Google Agenda a partir do `horario_reservado` (Etapa 9).
+4. Lembretes de hora em hora e relatório às 18h (Etapa 10).
+5. Fluxo de erros, que avisa quando algo falha (Etapa 11).
+6. Integrar o envio de eventos no Conserta Fácil (Etapa 12).
+7. Publicar os fluxos exportados, sem segredos, e capturas de tela sanitizadas.
 
 ---
 

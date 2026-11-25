@@ -115,7 +115,7 @@ Note that the customer's phone number arrives already masked (`5511*****1234`). 
 | 3 | n8n running in Docker and the test webhook receiving requests | ✅ Done |
 | 4 | "FlowPilot - Pedidos" spreadsheet with its headers | ✅ Done |
 | 5 | Google account connected to n8n (Google Sheets credential) | ✅ Done |
-| 6 | Priority AI: classify the urgency of a request | 🟡 In progress |
+| 6 | Priority AI: classify the urgency of a request | ✅ Done |
 | 7 | Write each request as a row in the spreadsheet through the flow | ⬜ Pending |
 | 8 | Email alert to the team (Gmail) | ⬜ Pending |
 | 9 | Google Calendar scheduling (`horario_reservado`) | ⬜ Pending |
@@ -140,7 +140,7 @@ The **Webhook** node is the trigger. It creates a URL and waits for Conserta Fá
 
 To test without WhatsApp, the script [`scripts/testar-webhook.mjs`](scripts/testar-webhook.mjs) sends a sample request to the webhook.
 
-### Step 2: Priority AI (in progress)
+### Step 2: Priority AI (done)
 
 An AI node reads the defect and the description and replies with one word: `BAIXA` (low), `MÉDIA` (medium) or `ALTA` (high). It uses a prompt that asks for exactly that:
 
@@ -210,6 +210,7 @@ Real projects change. These are the decisions made so far, and why:
 
 - **AI: from OpenAI to Google Gemini.** The OpenAI account ran out of credits, and its API is paid per use. Google AI Studio offers a free key for Gemini models, with no credit card. The change only affects the AI node; the rest of the flow stays the same.
 - **Free-tier limits.** The free quota has per-minute and per-day limits, and available models change over time. If the flow starts failing with a quota error, wait or switch models.
+- **Model change.** During the project, Google withdrew `gemini-2.5-flash` from new users. The flow now uses `gemini-3.8-flash`, which was picked from the n8n model list. The AI node also retries on its own when Google answers `503` (high demand), a setting called **Retry On Fail** in the node's Settings tab.
 - **Privacy on the free tier.** On the free tier, Google may use the text sent to improve its products. The data in this project is **fictional** for now. Before using it with real customer data, this must be reviewed and a paid plan with suitable terms must be used.
 
 ---
@@ -225,14 +226,13 @@ Real projects change. These are the decisions made so far, and why:
 
 ## 8. Next steps
 
-1. Finish the priority AI (Step 6).
-2. Add the priority column and write each request to the spreadsheet (Step 7).
-3. Send the Gmail alert (Step 8).
-4. Google Calendar scheduling from `horario_reservado` (Step 9).
-5. Hourly reminders and a daily report at 6 p.m. (Step 10).
-6. An error flow that alerts when something fails (Step 11).
-7. Integrate event sending into Conserta Fácil (Step 12).
-8. Publish the exported flows, without secrets, and sanitized screenshots.
+1. Add the priority column and write each request to the spreadsheet (Step 7).
+2. Send the Gmail alert (Step 8).
+3. Google Calendar scheduling from `horario_reservado` (Step 9).
+4. Hourly reminders and a daily report at 6 p.m. (Step 10).
+5. An error flow that alerts when something fails (Step 11).
+6. Integrate event sending into Conserta Fácil (Step 12).
+7. Publish the exported flows, without secrets, and sanitized screenshots.
 
 ---
 
