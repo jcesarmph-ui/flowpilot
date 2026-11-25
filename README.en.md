@@ -116,7 +116,7 @@ Note that the customer's phone number arrives already masked (`5511*****1234`). 
 | 4 | "FlowPilot - Pedidos" spreadsheet with its headers | ✅ Done |
 | 5 | Google account connected to n8n (Google Sheets credential) | ✅ Done |
 | 6 | Priority AI: classify the urgency of a request | ✅ Done |
-| 7 | Write each request as a row in the spreadsheet through the flow | ⬜ Pending |
+| 7 | Write each request as a row in the spreadsheet through the flow | ✅ Done |
 | 8 | Email alert to the team (Gmail) | ⬜ Pending |
 | 9 | Google Calendar scheduling (`horario_reservado`) | ⬜ Pending |
 | 10 | Reminders (every hour) and a daily report (6 p.m.) | ⬜ Pending |
@@ -154,13 +154,13 @@ Descrição: {{ $json.body.descricao }}
 
 The prompt is in Portuguese on purpose, because the data is in Portuguese. The `{{ ... }}` fields are replaced with the real values of the request. Note the path `$json.body.defeito`: the webhook places the data inside `body`.
 
-### Step 3: Google Sheets (planned)
+### Step 3: Google Sheets (done)
 
 Each request becomes a row in the **FlowPilot - Pedidos** spreadsheet. Row 1 holds these columns:
 
-`evento | protocolo | criadoEm | modelo | defeito | descricao | cliente`
+`evento | protocolo | criadoEm | modelo | defeito | descricao | cliente | prioridade`
 
-A priority column will be added later.
+The node writes a new row for each request. The `prioridade` column receives the AI classification (Step 2). The first seven columns come from the Webhook, and the last one comes from Gemini.
 
 ### Step 4: Gmail (planned)
 
@@ -226,13 +226,12 @@ Real projects change. These are the decisions made so far, and why:
 
 ## 8. Next steps
 
-1. Add the priority column and write each request to the spreadsheet (Step 7).
-2. Send the Gmail alert (Step 8).
-3. Google Calendar scheduling from `horario_reservado` (Step 9).
-4. Hourly reminders and a daily report at 6 p.m. (Step 10).
-5. An error flow that alerts when something fails (Step 11).
-6. Integrate event sending into Conserta Fácil (Step 12).
-7. Publish the exported flows, without secrets, and sanitized screenshots.
+1. Send the Gmail alert (Step 8).
+2. Google Calendar scheduling from `horario_reservado` (Step 9).
+3. Hourly reminders and a daily report at 6 p.m. (Step 10).
+4. An error flow that alerts when something fails (Step 11).
+5. Integrate event sending into Conserta Fácil (Step 12).
+6. Publish the exported flows, without secrets, and sanitized screenshots.
 
 ---
 

@@ -116,7 +116,7 @@ Repare que o telefone do cliente já chega mascarado (`5511*****1234`). Dados pe
 | 4 | Planilha "FlowPilot - Pedidos" com os cabeçalhos | ✅ Concluída |
 | 5 | Conta Google conectada ao n8n (credencial do Google Sheets) | ✅ Concluída |
 | 6 | IA de prioridade: classificar a urgência do pedido | ✅ Concluída |
-| 7 | Gravar cada pedido como linha na planilha pelo fluxo | ⬜ Pendente |
+| 7 | Gravar cada pedido como linha na planilha pelo fluxo | ✅ Concluída |
 | 8 | Aviso por e-mail à equipe (Gmail) | ⬜ Pendente |
 | 9 | Agendamento no Google Agenda (`horario_reservado`) | ⬜ Pendente |
 | 10 | Lembretes (a cada hora) e relatório diário (18h) | ⬜ Pendente |
@@ -154,13 +154,13 @@ Descrição: {{ $json.body.descricao }}
 
 Os campos `{{ ... }}` são trocados pelos valores reais do pedido. Repare que o caminho é `$json.body.defeito`, porque o webhook coloca os dados dentro de `body`.
 
-### Passo 3: Google Sheets (planejado)
+### Passo 3: Google Sheets (pronto)
 
 Cada pedido vira uma linha na planilha **FlowPilot - Pedidos**. A planilha tem estas colunas, na linha 1:
 
-`evento | protocolo | criadoEm | modelo | defeito | descricao | cliente`
+`evento | protocolo | criadoEm | modelo | defeito | descricao | cliente | prioridade`
 
-A coluna de prioridade ainda será criada.
+O nó grava uma linha nova a cada pedido. A coluna `prioridade` recebe a classificação da IA (Passo 2). As sete primeiras colunas vêm do Webhook, e a última vem do Gemini.
 
 ### Passo 4: Gmail (planejado)
 
@@ -226,13 +226,12 @@ Projetos reais mudam. Estas são as decisões tomadas até aqui, com o motivo:
 
 ## 8. Próximos passos
 
-1. Criar a coluna de prioridade e gravar cada pedido na planilha (Etapa 7).
-2. Enviar o aviso por Gmail (Etapa 8).
-3. Agendamento no Google Agenda a partir do `horario_reservado` (Etapa 9).
-4. Lembretes de hora em hora e relatório às 18h (Etapa 10).
-5. Fluxo de erros, que avisa quando algo falha (Etapa 11).
-6. Integrar o envio de eventos no Conserta Fácil (Etapa 12).
-7. Publicar os fluxos exportados, sem segredos, e capturas de tela sanitizadas.
+1. Enviar o aviso por Gmail (Etapa 8).
+2. Agendamento no Google Agenda a partir do `horario_reservado` (Etapa 9).
+3. Lembretes de hora em hora e relatório às 18h (Etapa 10).
+4. Fluxo de erros, que avisa quando algo falha (Etapa 11).
+5. Integrar o envio de eventos no Conserta Fácil (Etapa 12).
+6. Publicar os fluxos exportados, sem segredos, e capturas de tela sanitizadas.
 
 ---
 
