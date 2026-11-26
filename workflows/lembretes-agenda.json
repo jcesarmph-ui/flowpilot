@@ -1,0 +1,81 @@
+{
+  "name": "FlowPilot - Lembretes",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 1,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "resource": "event",
+        "operation": "getAll",
+        "calendar": {
+          "__rl": true,
+          "mode": "list",
+          "value": "primary"
+        },
+        "returnAll": false,
+        "limit": 50,
+        "timeMin": "={{ $now.plus({ hours: 1 }).startOf('hour') }}",
+        "timeMax": "={{ $now.plus({ hours: 2 }).startOf('hour') }}"
+      },
+      "name": "Buscar eventos na próxima hora",
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.4,
+      "position": [260, 0]
+    },
+    {
+      "parameters": {
+        "sendTo": "",
+        "subject": "=Lembrete: {{ $json.summary }}",
+        "emailType": "text",
+        "message": "=Horário em 1 hora.\n\nEvento: {{ $json.summary }}\nInício: {{ $json.start.dateTime }}\nDetalhes: {{ $json.description }}"
+      },
+      "name": "Enviar lembrete",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [520, 0]
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Buscar eventos na próxima hora",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar eventos na próxima hora": {
+      "main": [
+        [
+          {
+            "node": "Enviar lembrete",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
