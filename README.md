@@ -118,7 +118,7 @@ Repare que o telefone do cliente já chega mascarado (`5511*****1234`). Dados pe
 | 6 | IA de prioridade: classificar a urgência do pedido | ✅ Concluída |
 | 7 | Gravar cada pedido como linha na planilha pelo fluxo | ✅ Concluída |
 | 8 | Aviso por e-mail à equipe (Gmail) | ✅ Concluída |
-| 9 | Agendamento no Google Agenda (`horario_reservado`) | ⬜ Pendente |
+| 9 | Agendamento no Google Agenda (`horario_reservado`) | ✅ Concluída |
 | 10 | Lembretes (a cada hora) e relatório diário (18h) | ⬜ Pendente |
 | 11 | Fluxo de erros, que avisa quando algum fluxo falha | ⬜ Pendente |
 | 12 | Integração no Conserta Fácil (módulo `notificador.mjs`) | ⬜ Pendente |
@@ -167,6 +167,14 @@ O nó grava uma linha nova a cada pedido. A coluna `prioridade` recebe a classif
 Depois de gravar o pedido na planilha, o nó **Send a message** envia um e-mail à equipe com o protocolo, o modelo, o defeito, a descrição, a prioridade e o cliente (já mascarado). Assim, os casos urgentes são atendidos primeiro.
 
 O e-mail usa a credencial **Gmail OAuth2 API**. Ela libera apenas o envio de e-mail pela conta escolhida, e a senha da conta não fica no n8n.
+
+### Passo 5: Google Agenda (pronto)
+
+O nó **Switch** lê o campo `evento` e separa os caminhos: `pedido_registrado` segue para a IA, e `horario_reservado` segue para a agenda.
+
+O nó **Create an event** (Google Agenda) cria um evento na agenda principal da conta, começando em `dataHora` e durando `duracaoMinutos`. O título leva o modelo e o protocolo, e a descrição leva o defeito.
+
+Exemplo de evento de teste: [`samples/horario_reservado.json`](samples/horario_reservado.json).
 
 ---
 
@@ -228,11 +236,10 @@ Projetos reais mudam. Estas são as decisões tomadas até aqui, com o motivo:
 
 ## 8. Próximos passos
 
-1. Agendamento no Google Agenda a partir do `horario_reservado` (Etapa 9).
-2. Lembretes de hora em hora e relatório às 18h (Etapa 10).
-3. Fluxo de erros, que avisa quando algo falha (Etapa 11).
-4. Integrar o envio de eventos no Conserta Fácil (Etapa 12).
-5. Publicar os fluxos exportados, sem segredos, e capturas de tela sanitizadas.
+1. Lembretes de hora em hora e relatório às 18h (Etapa 10).
+2. Fluxo de erros, que avisa quando algo falha (Etapa 11).
+3. Integrar o envio de eventos no Conserta Fácil (Etapa 12).
+4. Publicar os fluxos exportados, sem segredos, e capturas de tela sanitizadas.
 
 ---
 

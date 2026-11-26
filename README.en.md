@@ -118,7 +118,7 @@ Note that the customer's phone number arrives already masked (`5511*****1234`). 
 | 6 | Priority AI: classify the urgency of a request | ✅ Done |
 | 7 | Write each request as a row in the spreadsheet through the flow | ✅ Done |
 | 8 | Email alert to the team (Gmail) | ✅ Done |
-| 9 | Google Calendar scheduling (`horario_reservado`) | ⬜ Pending |
+| 9 | Google Calendar scheduling (`horario_reservado`) | ✅ Done |
 | 10 | Reminders (every hour) and a daily report (6 p.m.) | ⬜ Pending |
 | 11 | Error flow that alerts when another flow fails | ⬜ Pending |
 | 12 | Integration in Conserta Fácil (`notificador.mjs` module) | ⬜ Pending |
@@ -167,6 +167,14 @@ The node writes a new row for each request. The `prioridade` column receives the
 After the request is saved in the spreadsheet, the **Send a message** node emails the team the protocol, model, defect, description, priority and customer (already masked). This way, urgent cases are handled first.
 
 The email uses the **Gmail OAuth2 API** credential. It only grants permission to send email from the chosen account, and the account's password is not stored in n8n.
+
+### Step 5: Google Calendar (done)
+
+The **Switch** node reads the `evento` field and separates the paths: `pedido_registrado` goes to the AI, and `horario_reservado` goes to the calendar.
+
+The **Create an event** node (Google Calendar) creates an event on the account's main calendar, starting at `dataHora` and lasting `duracaoMinutos`. The title carries the model and the protocol, and the description carries the defect.
+
+Test event example: [`samples/horario_reservado.json`](samples/horario_reservado.json).
 
 ---
 
@@ -228,11 +236,10 @@ Real projects change. These are the decisions made so far, and why:
 
 ## 8. Next steps
 
-1. Google Calendar scheduling from `horario_reservado` (Step 9).
-2. Hourly reminders and a daily report at 6 p.m. (Step 10).
-3. An error flow that alerts when something fails (Step 11).
-4. Integrate event sending into Conserta Fácil (Step 12).
-5. Publish the exported flows, without secrets, and sanitized screenshots.
+1. Hourly reminders and a daily report at 6 p.m. (Step 10).
+2. An error flow that alerts when something fails (Step 11).
+3. Integrate event sending into Conserta Fácil (Step 12).
+4. Publish the exported flows, without secrets, and sanitized screenshots.
 
 ---
 
