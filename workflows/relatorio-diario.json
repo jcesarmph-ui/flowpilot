@@ -1,0 +1,105 @@
+{
+  "name": "FlowPilot - Relatório diário",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 18,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "name": "Schedule Trigger 18h",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "options": {}
+      },
+      "name": "Ler pedidos da planilha",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [260, 0],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const hoje = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });\nconst diaDe = (iso) => new Date(iso).toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });\n\nconst pedidos = $input.all()\n  .map(item => item.json)\n  .filter(p => p.criadoEm && diaDe(p.criadoEm) === hoje);\n\nconst contagem = {};\nfor (const p of pedidos) {\n  const chave = p.prioridade || 'sem prioridade';\n  contagem[chave] = (contagem[chave] || 0) + 1;\n}\n\nconst porPrioridade = Object.entries(contagem)\n  .map(([k, v]) => `- ${k}: ${v}`)\n  .join('\\n') || '- nenhum';\n\nconst detalhes = pedidos\n  .map(p => `- ${p.protocolo} | ${p.modelo} | ${p.defeito} | prioridade: ${p.prioridade || '-'}`)\n  .join('\\n') || '- nenhum pedido hoje';\n\nreturn [{\n  json: {\n    total: pedidos.length,\n    data: hoje,\n    texto: `Pedidos de hoje (${hoje}): ${pedidos.length}\\n\\nPor prioridade:\\n${porPrioridade}\\n\\nDetalhes:\\n${detalhes}`\n  }\n}];"
+      },
+      "name": "Resumir pedidos do dia",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [520, 0]
+    },
+    {
+      "parameters": {
+        "sendTo": "",
+        "subject": "=Relatório diário FlowPilot: {{ $json.total }} pedido(s)",
+        "emailType": "text",
+        "message": "={{ $json.texto }}"
+      },
+      "name": "Enviar relatório",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [780, 0]
+    }
+  ],
+  "connections": {
+    "Schedule Trigger 18h": {
+      "main": [
+        [
+          {
+            "node": "Ler pedidos da planilha",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler pedidos da planilha": {
+      "main": [
+        [
+          {
+            "node": "Resumir pedidos do dia",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resumir pedidos do dia": {
+      "main": [
+        [
+          {
+            "node": "Enviar relatório",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Sao_Paulo"
+  }
+}
