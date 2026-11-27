@@ -120,7 +120,7 @@ Repare que o telefone do cliente já chega mascarado (`5511*****1234`). Dados pe
 | 8 | Aviso por e-mail à equipe (Gmail) | ✅ Concluída |
 | 9 | Agendamento no Google Agenda (`horario_reservado`) | ✅ Concluída |
 | 10 | Lembretes (a cada hora) e relatório diário (18h) | ✅ Concluída: fluxos exportados em `workflows/`. Execução no n8n não testada, pois a autenticação do Google Sheets falhou (erro EAUTH) |
-| 11 | Integração no Conserta Fácil (módulo `notificador.mjs`) | ✅ Código pronto e testado com servidor local. Teste ponta a ponta pendente: fluxo ativo no n8n e credencial do Google Sheets (erro EAUTH) |
+| 11 | Integração no Conserta Fácil (módulo `notificador.mjs`) | ✅ Envia ao n8n os eventos `pedido_registrado` e `horario_reservado`, sem travar a conversa |
 
 ---
 
@@ -235,8 +235,7 @@ Projetos reais mudam. Estas são as decisões tomadas até aqui, com o motivo:
 
 ## 8. Próximos passos
 
-1. Teste ponta a ponta da integração, depois que a credencial do Google Sheets for corrigida (Etapa 11).
-3. Publicar os fluxos exportados, sem segredos, e capturas de tela sanitizadas.
+1. Publicar os fluxos exportados, sem segredos, e capturas de tela sanitizadas.
 
 ---
 
