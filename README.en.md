@@ -77,7 +77,7 @@ Conserta Fácil is the virtual assistant. It talks to the customer, extracts the
 The rule of the project is simple:
 
 - **Conserta Fácil** still owns the conversation, the extraction, and the booking.
-- **n8n** records the request, alerts the team, schedules, sends reminders and reports, and reports errors.
+- **n8n** records the request, alerts the team, schedules, sends reminders and reports,.
 
 This avoids doing the same thing in two places.
 
@@ -120,8 +120,7 @@ Note that the customer's phone number arrives already masked (`5511*****1234`). 
 | 8 | Email alert to the team (Gmail) | ✅ Done |
 | 9 | Google Calendar scheduling (`horario_reservado`) | ✅ Done |
 | 10 | Reminders (every hour) and a daily report (6 p.m.) | ✅ Done: flows exported to `workflows/`. Not run in n8n yet, because Google Sheets authentication failed (EAUTH error) |
-| 11 | Error flow that alerts when another flow fails | ➖ Out of scope for this version (not implemented) |
-| 12 | Integration in Conserta Fácil (`notificador.mjs` module) | ⬜ Pending |
+| 11 | Integration in Conserta Fácil (`notificador.mjs` module) | ⬜ Pending |
 
 ---
 
@@ -236,7 +235,7 @@ Real projects change. These are the decisions made so far, and why:
 
 ## 8. Next steps
 
-1. Integrate event sending into Conserta Fácil (Step 12).
+1. Integrate event sending into Conserta Fácil (Step 11).
 3. Publish the exported flows, without secrets, and sanitized screenshots.
 
 ---
