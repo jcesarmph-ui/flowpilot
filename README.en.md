@@ -120,7 +120,7 @@ Note that the customer's phone number arrives already masked (`5511*****1234`). 
 | 8 | Email alert to the team (Gmail) | ✅ Done |
 | 9 | Google Calendar scheduling (`horario_reservado`) | ✅ Done |
 | 10 | Reminders (every hour) and a daily report (6 p.m.) | ✅ Done: flows exported to `workflows/`. Not run in n8n yet, because Google Sheets authentication failed (EAUTH error) |
-| 11 | Integration in Conserta Fácil (`notificador.mjs` module) | ⬜ Pending |
+| 11 | Integration in Conserta Fácil (`notificador.mjs` module) | ✅ Code ready and tested with a local server. End-to-end test pending: active flow in n8n and Google Sheets credential (EAUTH error) |
 
 ---
 
@@ -235,7 +235,7 @@ Real projects change. These are the decisions made so far, and why:
 
 ## 8. Next steps
 
-1. Integrate event sending into Conserta Fácil (Step 11).
+1. End-to-end test of the integration, once the Google Sheets credential is fixed (Step 11).
 3. Publish the exported flows, without secrets, and sanitized screenshots.
 
 ---
