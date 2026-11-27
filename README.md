@@ -119,7 +119,7 @@ Repare que o telefone do cliente já chega mascarado (`5511*****1234`). Dados pe
 | 7 | Gravar cada pedido como linha na planilha pelo fluxo | ✅ Concluída |
 | 8 | Aviso por e-mail à equipe (Gmail) | ✅ Concluída |
 | 9 | Agendamento no Google Agenda (`horario_reservado`) | ✅ Concluída |
-| 10 | Lembretes (a cada hora) e relatório diário (18h) | ⬜ Pendente |
+| 10 | Lembretes (a cada hora) e relatório diário (18h) | ✅ Concluída: fluxos exportados em `workflows/`. Execução no n8n não testada, pois a autenticação do Google Sheets falhou (erro EAUTH) |
 | 11 | Fluxo de erros, que avisa quando algum fluxo falha | ⬜ Pendente |
 | 12 | Integração no Conserta Fácil (módulo `notificador.mjs`) | ⬜ Pendente |
 
@@ -236,10 +236,9 @@ Projetos reais mudam. Estas são as decisões tomadas até aqui, com o motivo:
 
 ## 8. Próximos passos
 
-1. Lembretes de hora em hora e relatório às 18h (Etapa 10).
-2. Fluxo de erros, que avisa quando algo falha (Etapa 11).
-3. Integrar o envio de eventos no Conserta Fácil (Etapa 12).
-4. Publicar os fluxos exportados, sem segredos, e capturas de tela sanitizadas.
+1. Fluxo de erros, que avisa quando algo falha (Etapa 11).
+2. Integrar o envio de eventos no Conserta Fácil (Etapa 12).
+3. Publicar os fluxos exportados, sem segredos, e capturas de tela sanitizadas.
 
 ---
 

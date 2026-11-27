@@ -119,7 +119,7 @@ Note that the customer's phone number arrives already masked (`5511*****1234`). 
 | 7 | Write each request as a row in the spreadsheet through the flow | ✅ Done |
 | 8 | Email alert to the team (Gmail) | ✅ Done |
 | 9 | Google Calendar scheduling (`horario_reservado`) | ✅ Done |
-| 10 | Reminders (every hour) and a daily report (6 p.m.) | ⬜ Pending |
+| 10 | Reminders (every hour) and a daily report (6 p.m.) | ✅ Done: flows exported to `workflows/`. Not run in n8n yet, because Google Sheets authentication failed (EAUTH error) |
 | 11 | Error flow that alerts when another flow fails | ⬜ Pending |
 | 12 | Integration in Conserta Fácil (`notificador.mjs` module) | ⬜ Pending |
 
@@ -236,10 +236,9 @@ Real projects change. These are the decisions made so far, and why:
 
 ## 8. Next steps
 
-1. Hourly reminders and a daily report at 6 p.m. (Step 10).
-2. An error flow that alerts when something fails (Step 11).
-3. Integrate event sending into Conserta Fácil (Step 12).
-4. Publish the exported flows, without secrets, and sanitized screenshots.
+1. An error flow that alerts when something fails (Step 11).
+2. Integrate event sending into Conserta Fácil (Step 12).
+3. Publish the exported flows, without secrets, and sanitized screenshots.
 
 ---
 
