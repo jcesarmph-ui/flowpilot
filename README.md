@@ -1,147 +1,94 @@
-# FlowPilot: automação com n8n para o pós-atendimento
+<div align="center">
+
+# 🔁 FlowPilot
 
 🇧🇷 Português · [🇺🇸 English](README.en.md)
 
-Este projeto mostra como usar o **n8n**, uma ferramenta de automação visual, para cuidar de tudo o que acontece **depois** que um cliente fala com um atendente virtual. O exemplo é um bot de assistência técnica (o Conserta Fácil): quando um cliente registra um pedido de conserto, o FlowPilot anota o pedido, classifica a urgência, avisa a equipe e, em etapas seguintes, agenda e envia lembretes.
+![n8n](https://img.shields.io/badge/n8n-EA4B71?style=for-the-badge&logo=n8n&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Google Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)
+![Google Sheets](https://img.shields.io/badge/Google_Sheets-34A853?style=for-the-badge&logo=googlesheets&logoColor=white)
+![Gmail](https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white)
+![Google Calendar](https://img.shields.io/badge/Google_Agenda-4285F4?style=for-the-badge&logo=googlecalendar&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+![Claude Code](https://img.shields.io/badge/Claude_Code-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
 
-Se você nunca usou n8n, não precisa saber nada antes. A primeira seção explica tudo.
+**Automação com n8n para o pós-atendimento: cada pedido de conserto é registrado, classificado por urgência, avisado à equipe e agendado, sem ninguém digitar.**
 
----
-
-## Sumário
-
-1. [O que é n8n](#1-o-que-é-n8n)
-2. [Como este projeto se encaixa no atendimento](#2-como-este-projeto-se-encaixa-no-atendimento)
-3. [O que já está pronto](#3-o-que-já-está-pronto)
-4. [O fluxo Lead, passo a passo](#4-o-fluxo-lead-passo-a-passo)
-5. [Como rodar no seu computador](#5-como-rodar-no-seu-computador)
-6. [Decisões e trocas de rota](#6-decisões-e-trocas-de-rota)
-7. [Segurança](#7-segurança)
-8. [Próximos passos](#8-próximos-passos)
-9. [Estrutura do repositório](#9-estrutura-do-repositório)
+</div>
 
 ---
 
-## 1. O que é n8n
+## 🧭 Navegação
 
-**n8n** (pronuncia-se "n-eight-n") é uma ferramenta que liga sistemas diferentes sem você precisar programar tudo do zero. Em vez de escrever código para dizer "quando isto acontecer, faça aquilo", você **desenha** a automação numa tela, ligando blocos.
+- [🎯 Visão Geral](#-visão-geral)
+- [🧩 Como se encaixa no atendimento](#-como-se-encaixa-no-atendimento)
+- [⚙️ O fluxo, passo a passo](#️-o-fluxo-passo-a-passo)
+- [⏰ Lembretes e relatório](#-lembretes-e-relatório)
+- [🧰 Tecnologias](#-tecnologias)
+- [🔐 Segurança](#-segurança)
+- [🗺️ Roteiro](#️-roteiro)
+- [📁 Estrutura do repositório](#-estrutura-do-repositório)
 
-Pense em peças de Lego: cada bloco faz uma coisa, e você encaixa um no outro.
+---
 
-### Os conceitos que você precisa conhecer
+## 🎯 Visão Geral
 
-| Termo | O que é | Exemplo neste projeto |
+O **Conserta Fácil** é um atendente virtual de assistência técnica. Ele conversa com o cliente, extrai as informações com IA e reserva o horário. O **FlowPilot** cuida de tudo o que vem **depois**.
+
+| ❌ Problema | 💡 Solução | ✅ Resultado |
 |---|---|---|
-| **Workflow** (fluxo) | A automação inteira, feita de blocos ligados entre si. | O fluxo Lead. |
-| **Nó** (node) | Cada bloco do fluxo. Ele faz uma ação. | O nó Webhook, o nó Google Sheets. |
-| **Gatilho** | O primeiro nó. Ele diz **quando** o fluxo começa. | O Webhook começa quando chega um pedido. |
-| **Conexão** | A linha entre dois nós. Ela leva os dados de um para o outro. | Do Webhook para a IA. |
-| **Execução** | Uma vez que o fluxo rodou, do início ao fim. | Cada pedido recebido gera uma execução. |
-| **Credencial** | A senha ou chave que dá ao n8n acesso a outro serviço. Fica guardada no n8n, não no código. | A chave do Google Sheets e a chave da IA. |
-| **Expressão** `{{ ... }}` | Um pedaço de texto que o n8n troca pelo valor real na hora de rodar. | `{{ $json.body.defeito }}` vira "Tela quebrada". |
-| **Webhook** | Uma URL que fica esperando um sistema externo enviar dados. | O Conserta Fácil envia o pedido para ela. |
+| O pedido registrado na conversa precisa ser copiado para uma planilha e a equipe precisa ser avisada | O pedido chega ao n8n por **webhook** e o fluxo registra e avisa | Nenhuma digitação, nenhum pedido esquecido |
+| Todos os pedidos parecem iguais, sem saber qual atender primeiro | Uma **IA classifica a urgência** (`BAIXA`, `MÉDIA` ou `ALTA`) | A equipe atende os casos urgentes primeiro |
+| Horário reservado e cobrança do dia dependem de alguém lembrar | O horário vira **evento na agenda**, com lembretes e relatório diário | O que dependia de memória acontece sozinho |
 
-### Como um nó recebe e passa dados
+A divisão de responsabilidades é simples e evita que a mesma tarefa seja feita em dois lugares:
 
-Cada nó recebe dados de entrada, faz o trabalho e entrega dados de saída para o próximo nó. Os dados chegam no formato **JSON**, que é uma forma organizada de escrever informações:
-
-```json
-{
-  "evento": "pedido_registrado",
-  "protocolo": "CF-2026-0001",
-  "defeito": "Tela quebrada"
-}
-```
-
-Cada campo tem um nome (`evento`, `protocolo`, `defeito`) e um valor. Qualquer nó seguinte pode usar esses campos com uma expressão, como `{{ $json.defeito }}`.
-
-### Teste e produção
-
-O n8n tem dois modos para o webhook:
-
-- **Teste** (`/webhook-test/...`): só funciona com o editor aberto, em "Listen for test event". Serve para você montar e ver os dados.
-- **Produção** (`/webhook/...`): funciona com o fluxo **ativo**, sem precisar de editor aberto. É o que o sistema real usa.
-
-### Como o n8n roda
-
-Aqui ele roda dentro do **Docker**, um programa que executa aplicativos isolados no seu computador. Assim você instala o n8n com um comando e pode apagar tudo sem deixar sujeira.
+- **O Conserta Fácil** é dono da conversa, da extração e da reserva.
+- **O n8n** registra o pedido, avisa a equipe, agenda, envia lembretes e relatórios.
 
 ---
 
-## 2. Como este projeto se encaixa no atendimento
-
-O Conserta Fácil é o atendente virtual. Ele conversa com o cliente, extrai as informações com IA e reserva o horário. O FlowPilot cuida do que vem **depois**.
+## 🧩 Como se encaixa no atendimento
 
 ![Como o FlowPilot se encaixa no Conserta Fácil](docs/img/arquitetura.svg)
 
-A regra do projeto é simples:
+O Conserta Fácil envia dois eventos por webhook:
 
-- **O Conserta Fácil** continua dono da conversa, da extração e da reserva.
-- **O n8n** registra o pedido, avisa a equipe, agenda, envia lembretes e relatórios.
-
-Essa divisão evita que a mesma coisa seja feita em dois lugares.
-
-### Os dois eventos enviados
-
-O Conserta Fácil envia eventos por webhook. Por enquanto, existem dois:
-
-- `pedido_registrado`: um cliente abriu um pedido de conserto.
-- `horario_reservado`: um horário foi reservado para o conserto.
-
-Um exemplo fictício de `pedido_registrado` está em [`samples/pedido_registrado.json`](samples/pedido_registrado.json):
-
-```json
-{
-  "evento": "pedido_registrado",
-  "protocolo": "CF-2026-0001",
-  "criadoEm": "2026-11-23T10:30:00-03:00",
-  "modelo": "Modelo Fictício X1",
-  "defeito": "Tela quebrada",
-  "descricao": "Cliente relatou que a tela trincou após queda. Touch ainda responde.",
-  "cliente": "5511*****1234"
-}
-```
-
-Repare que o telefone do cliente já chega mascarado (`5511*****1234`). Dados pessoais são protegidos antes de sair do Conserta Fácil.
-
----
-
-## 3. O que já está pronto
-
-| Etapa | Descrição | Status |
+| Evento | Significado | Exemplo |
 |---|---|---|
-| 1 | Pré-requisitos: Docker, Node.js e Git instalados | ✅ Concluída |
-| 2 | Repositório no GitHub e GitHub CLI (`gh`) configurado | ✅ Concluída |
-| 3 | n8n rodando no Docker e webhook de teste recebendo pedidos | ✅ Concluída |
-| 4 | Planilha "FlowPilot - Pedidos" com os cabeçalhos | ✅ Concluída |
-| 5 | Conta Google conectada ao n8n (credencial do Google Sheets) | ✅ Concluída |
-| 6 | IA de prioridade: classificar a urgência do pedido | ✅ Concluída |
-| 7 | Gravar cada pedido como linha na planilha pelo fluxo | ✅ Concluída |
-| 8 | Aviso por e-mail à equipe (Gmail) | ✅ Concluída |
-| 9 | Agendamento no Google Agenda (`horario_reservado`) | ✅ Concluída |
-| 10 | Lembretes (a cada hora) e relatório diário (18h) | ✅ Concluída: fluxos exportados em `workflows/`. Execução no n8n não testada, pois a autenticação do Google Sheets falhou (erro EAUTH) |
-| 11 | Integração no Conserta Fácil (módulo `notificador.mjs`) | ✅ Envia ao n8n os eventos `pedido_registrado` e `horario_reservado`, sem travar a conversa |
+| `pedido_registrado` | Um cliente abriu um pedido de conserto | [`samples/pedido_registrado.json`](samples/pedido_registrado.json) |
+| `horario_reservado` | Um horário foi reservado para o conserto | [`samples/horario_reservado.json`](samples/horario_reservado.json) |
+
+Os dados pessoais são protegidos antes de sair do atendente: o telefone chega mascarado (`5511*****1234`) e os exemplos do repositório são todos fictícios.
 
 ---
 
-## 4. O fluxo Lead, passo a passo
-
-O fluxo Lead é o primeiro que estamos montando. Ele recebe um pedido e faz quatro coisas em sequência.
+## ⚙️ O fluxo, passo a passo
 
 ![Fluxo Lead](docs/img/fluxo-lead.svg)
 
-### Passo 1: Webhook (pronto)
+```mermaid
+flowchart LR
+    A[💬 Conserta Fácil] -->|webhook| B{🔀 Evento}
+    B -->|pedido_registrado| C[🤖 IA classifica<br/>a urgência]
+    C --> D[📊 Linha na planilha]
+    D --> E[📧 E-mail para a equipe]
+    B -->|horario_reservado| F[📅 Evento na agenda]
+```
 
-O nó **Webhook** é o gatilho. Ele cria uma URL e fica esperando o Conserta Fácil enviar o pedido.
+| Passo | Bloco do n8n | O que faz |
+|---|---|---|
+| 1 | **Webhook** | Recebe o evento por `POST` e entrega os dados ao fluxo |
+| 2 | **Switch** | Separa os caminhos pelo campo `evento` |
+| 3 | **IA (Gemini)** | Lê o defeito e a descrição e responde `BAIXA`, `MÉDIA` ou `ALTA`; tenta de novo sozinha quando o serviço está sobrecarregado |
+| 4 | **Google Sheets** | Grava uma linha por pedido: `evento · protocolo · criadoEm · modelo · defeito · descricao · cliente · prioridade` |
+| 5 | **Gmail** | Avisa a equipe com protocolo, modelo, defeito, descrição, prioridade e cliente mascarado |
+| 6 | **Google Agenda** | Cria o evento na data e hora reservadas, com o modelo e o protocolo no título |
 
-- Método: `POST` (o sistema envia dados no corpo da requisição).
-- Caminho: `flowpilot`. A URL final fica `http://localhost:5678/webhook/flowpilot`.
-
-Para testar sem depender do WhatsApp, o script [`scripts/testar-webhook.mjs`](scripts/testar-webhook.mjs) envia um pedido de exemplo para o webhook.
-
-### Passo 2: IA de prioridade (pronto)
-
-Um nó de IA lê o defeito e a descrição e responde uma palavra: `BAIXA`, `MÉDIA` ou `ALTA`. Ele usa um prompt que pede exatamente isso:
+<details>
+<summary><b>Pedido para a IA de prioridade</b></summary>
 
 ```text
 Classifique a urgência deste pedido de conserto como BAIXA, MÉDIA ou ALTA.
@@ -151,105 +98,105 @@ Defeito: {{ $json.body.defeito }}
 Descrição: {{ $json.body.descricao }}
 ```
 
-Os campos `{{ ... }}` são trocados pelos valores reais do pedido. Repare que o caminho é `$json.body.defeito`, porque o webhook coloca os dados dentro de `body`.
+Os campos `{{ ... }}` são trocados pelos valores reais do pedido na hora da execução.
 
-### Passo 3: Google Sheets (pronto)
-
-Cada pedido vira uma linha na planilha **FlowPilot - Pedidos**. A planilha tem estas colunas, na linha 1:
-
-`evento | protocolo | criadoEm | modelo | defeito | descricao | cliente | prioridade`
-
-O nó grava uma linha nova a cada pedido. A coluna `prioridade` recebe a classificação da IA (Passo 2). As sete primeiras colunas vêm do Webhook, e a última vem do Gemini.
-
-### Passo 4: Gmail (pronto)
-
-Depois de gravar o pedido na planilha, o nó **Send a message** envia um e-mail à equipe com o protocolo, o modelo, o defeito, a descrição, a prioridade e o cliente (já mascarado). Assim, os casos urgentes são atendidos primeiro.
-
-O e-mail usa a credencial **Gmail OAuth2 API**. Ela libera apenas o envio de e-mail pela conta escolhida, e a senha da conta não fica no n8n.
-
-### Passo 5: Google Agenda (pronto)
-
-O nó **Switch** lê o campo `evento` e separa os caminhos: `pedido_registrado` segue para a IA, e `horario_reservado` segue para a agenda.
-
-O nó **Create an event** (Google Agenda) cria um evento na agenda principal da conta, começando em `dataHora` e durando `duracaoMinutos`. O título leva o modelo e o protocolo, e a descrição leva o defeito.
-
-Exemplo de evento de teste: [`samples/horario_reservado.json`](samples/horario_reservado.json).
+</details>
 
 ---
 
-## 5. Como rodar no seu computador
+## ⏰ Lembretes e relatório
 
-### Pré-requisitos
+Dois fluxos complementares ficam exportados em [`workflows/`](workflows/):
 
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) aberto.
-- [Node.js](https://nodejs.org/) (para o script de teste).
-- Git.
-
-### Subir o n8n
-
-No terminal, dentro da pasta do projeto:
-
-```bash
-docker compose up -d
-```
-
-Abra `http://localhost:5678` no navegador. Na primeira vez, o n8n pede para criar uma conta de dono, que fica só no seu computador.
-
-**Resultado esperado:** a página do n8n abre. Para conferir se o serviço está no ar, rode `curl -i http://localhost:5678/healthz`: a primeira linha da resposta deve ser `HTTP/1.1 200 OK`.
-
-### Testar o webhook
-
-1. No editor do n8n, crie um workflow com um nó **Webhook** (`POST`, caminho `flowpilot`).
-2. Clique em **Listen for test event**.
-3. No terminal:
-
-   ```bash
-   node scripts/testar-webhook.mjs samples/pedido_registrado.json
-   ```
-
-**Resultado esperado:** `Status HTTP: 200` no terminal, e o pedido aparece no nó Webhook do n8n.
-
-Se der `404`, o editor não estava em "Listen for test event". Clique de novo e rode o script.
+| Fluxo | Quando roda | O que faz |
+|---|---|---|
+| `lembretes-agenda.json` | A cada hora | Envia por e-mail um lembrete de cada atendimento que começa dali a 1 hora |
+| `relatorio-diario.json` | Todo dia, às 18h | Resume os pedidos do dia e envia por e-mail |
 
 ---
 
-## 6. Decisões e trocas de rota
+## 🧰 Tecnologias
 
-Projetos reais mudam. Estas são as decisões tomadas até aqui, com o motivo:
+| Tecnologia | Aplicação no projeto |
+|---|---|
+| **n8n** | Orquestra todo o fluxo: webhook, decisões, integrações |
+| **Docker** | Executa o n8n isolado, sem instalação no computador |
+| **Google Gemini** | Classifica a urgência do pedido |
+| **Google Sheets** | Registro de todos os pedidos |
+| **Gmail** | Aviso à equipe e relatório |
+| **Google Agenda** | Agendamento dos atendimentos |
+| **Node.js** | Script que envia pedidos de exemplo ao webhook, para testar sem depender do WhatsApp |
+| **Claude Code** | Par de programação ao longo do projeto |
 
-- **IA: da OpenAI para o Google Gemini.** A conta OpenAI ficou sem créditos, e a API é paga por uso. O Google AI Studio oferece uma chave gratuita para os modelos Gemini, sem cartão de crédito. A troca só muda o nó de IA; o restante do fluxo continua igual.
-- **Limites do plano gratuito.** A cota gratuita tem limite de uso por minuto e por dia, e os modelos disponíveis mudam. Se o fluxo parar de responder com erro de cota, é preciso esperar ou trocar o modelo.
-- **Troca de modelo.** Durante o projeto, o Google retirou o `gemini-2.5-flash` para novas contas. O fluxo passou a usar o `gemini-3.8-flash`, escolhido na lista de modelos do n8n. O nó de IA também tenta de novo sozinho quando o Google responde `503` (demanda alta), uma configuração chamada **Retry On Fail**, na aba Settings do nó.
-- **Privacidade no plano gratuito.** No plano gratuito, o Google pode usar os textos enviados para melhorar os produtos. Os dados deste projeto hoje são **fictícios**. Antes de usar com dados de clientes reais, é preciso revisar isso e usar um plano pago com os termos adequados.
+<details>
+<summary><b>🧠 Conceitos do n8n usados</b></summary>
+
+| Termo | O que é | Neste projeto |
+|---|---|---|
+| **Workflow** | A automação inteira, feita de blocos ligados | O fluxo Lead |
+| **Nó** | Cada bloco, que faz uma ação | Webhook, Google Sheets, Gmail |
+| **Gatilho** | O primeiro nó: diz quando o fluxo começa | O Webhook, quando chega um pedido |
+| **Credencial** | Senha ou chave guardada no n8n, fora do código | Acesso ao Google e à IA |
+| **Expressão** `{{ ... }}` | Texto trocado pelo valor real na execução | `{{ $json.body.defeito }}` vira "Tela quebrada" |
+| **Webhook** | URL que espera um sistema externo enviar dados | Recebe os eventos do Conserta Fácil |
+
+O webhook tem dois modos: **teste** (`/webhook-test/...`, só com o editor aberto, para ver os dados) e **produção** (`/webhook/...`, com o fluxo ativo).
+
+</details>
+
+<details>
+<summary><b>🔀 Decisões e trocas de rota</b></summary>
+
+- **IA: da OpenAI para o Google Gemini.** A API da OpenAI é paga por uso e a conta ficou sem créditos; o Google AI Studio oferece chave gratuita para o Gemini. A troca mudou só o nó de IA.
+- **Limites do plano gratuito.** Há limite de uso por minuto e por dia, e os modelos disponíveis mudam. O Google retirou o `gemini-2.5-flash` para contas novas, e o fluxo passou a usar o `gemini-3.8-flash`.
+- **Tentar de novo sozinho.** O nó de IA usa *Retry On Fail* quando o Google responde `503` (demanda alta).
+- **Privacidade.** No plano gratuito o Google pode usar os textos enviados para melhorar os produtos. Os dados do projeto são fictícios; com dados reais de clientes, é preciso um plano pago com os termos adequados.
+
+</details>
 
 ---
 
-## 7. Segurança
+## 🔐 Segurança
 
-- **Segredos ficam fora do código.** Chaves e senhas ficam nas **credenciais do n8n** ou no arquivo `.env`, que está no `.gitignore` e nunca vai para o repositório.
-- **Dados fictícios.** Os exemplos em `samples/` usam nomes, modelos e telefones inventados.
-- **Dados mascarados.** O telefone do cliente chega parcialmente oculto.
-- **Sem capturas com dados reais.** A pasta `prints/` é local e não é publicada.
-
----
-
-## 8. Próximos passos
-
-1. Publicar os fluxos exportados, sem segredos, e capturas de tela sanitizadas.
+- **Segredos fora do código:** chaves e senhas ficam nas credenciais do n8n ou em arquivo `.env`, que nunca vai para o repositório.
+- **Dados fictícios:** os exemplos usam nomes, modelos e telefones inventados.
+- **Dados mascarados:** o telefone do cliente chega parcialmente oculto.
+- **Permissão mínima:** a credencial do Gmail só autoriza enviar e-mail pela conta escolhida.
 
 ---
 
-## 9. Estrutura do repositório
+## 🗺️ Roteiro
+
+- [x] Webhook recebendo os eventos do Conserta Fácil
+- [x] Planilha de pedidos
+- [x] IA de prioridade (BAIXA, MÉDIA, ALTA)
+- [x] Gravação de cada pedido na planilha
+- [x] Aviso por e-mail à equipe
+- [x] Agendamento no Google Agenda
+- [x] Lembretes a cada hora e relatório diário (fluxos exportados)
+- [x] Integração no Conserta Fácil, sem travar a conversa
+- [ ] Execução dos lembretes e do relatório com a autenticação do Google Sheets corrigida
+- [ ] Capturas de tela sanitizadas
+
+---
+
+## 📁 Estrutura do repositório
 
 ```
-FLOWPILOT/
-├── README.md              este arquivo (português)
-├── README.en.md           English version
-├── CLAUDE.md              instruções do projeto
-├── docker-compose.yml     sobe o n8n no Docker
-├── .env.example           modelo de variáveis (sem valores reais)
-├── docs/img/              diagramas usados no README
-├── samples/               exemplos fictícios de eventos
-└── scripts/
-    └── testar-webhook.mjs envia um exemplo para o webhook
+├── README.md              português
+├── README.en.md           English
+├── docker-compose.yml     n8n no Docker
+├── .env.example           modelo de variáveis, sem valores reais
+├── docs/img/              diagramas
+├── samples/               eventos fictícios de exemplo
+├── scripts/               envio de um pedido de exemplo ao webhook
+└── workflows/             fluxos exportados do n8n (sem segredos)
 ```
+
+---
+
+<div align="center">
+
+**Depois da conversa, o que antes dependia de alguém copiar, avisar e lembrar acontece sozinho.**
+
+</div>

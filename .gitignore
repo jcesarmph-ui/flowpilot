@@ -12,3 +12,6 @@ prints/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Instruções locais do Claude Code (nunca vão para o GitHub)
+CLAUDE.md
